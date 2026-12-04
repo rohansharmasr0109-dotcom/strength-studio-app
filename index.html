@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Strength Studio</title>
+<meta name="theme-color" content="#0a0a0a">
+<meta name="application-name" content="Strength Studio">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Strength Studio">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{--bg:#0a0a0a;--card:#151515;--c2:#1e1e1e;--line:#2b2b2b;--or:#16c964;--or2:#6df2a6;--tx:#f5f5f5;--mu:#9b9b9b;--ok:#22c55e;--warn:#facc15;--bad:#ef4444;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;min-height:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:rgba(10,10,10,.95);border-bottom:1px solid var(--line)}
+header b{color:var(--tx);font-size:15px;letter-spacing:2px;text-transform:uppercase}
+main{padding:14px 14px 100px;max-width:720px;margin:0 auto}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#101010;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:20}
+nav button{flex:1;background:none;border:0;color:var(--mu);padding:8px 2px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+nav button i{font-style:normal;font-size:19px}
+nav button.on{color:var(--or)}
+h2{margin:6px 0 12px;font-size:22px}h3{margin:4px 0 8px}
+.mu{color:var(--mu)}.sm{font-size:12px}.grow{flex:1;min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.stat b{display:block;font-size:24px;margin-top:4px}
+.stat.hot{background:linear-gradient(135deg,#16c964,#0a6b35);border:0}.stat.hot .mu{color:#d4ffe5}
+.btn{background:linear-gradient(135deg,var(--or2),var(--or));color:#000;font-weight:700;border:0;border-radius:12px;padding:12px 16px;font-size:15px;cursor:pointer;width:100%}
+.btn.sm{width:auto;padding:8px 14px;font-size:14px}.btn.sec{background:var(--c2);color:var(--tx);border:1px solid var(--line)}
+.btn.red{background:#3a1212;color:#ff8a8a}
+.ghost{background:none;border:1px solid var(--line);color:var(--mu);border-radius:10px;padding:6px 12px;cursor:pointer}
+input,select{width:100%;background:var(--c2);border:1px solid var(--line);color:var(--tx);border-radius:12px;padding:12px;font-size:16px;margin:4px 0 10px;outline:none}
+input:focus,select:focus{border-color:var(--or)}
+label{font-size:12px;color:var(--mu)}
+.top{display:flex;justify-content:space-between;align-items:center}
+.row{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px;margin-bottom:8px;cursor:pointer}
+.av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--or2),var(--or));color:#000;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+.av.big{width:64px;height:64px;font-size:26px;margin:0 auto 6px}
+.pill{font-size:11px;font-weight:700;padding:4px 9px;border-radius:20px;white-space:nowrap}
+.pill.ok{background:#12301c;color:var(--ok)}.pill.warn{background:#3a3210;color:var(--warn)}.pill.bad{background:#3a1212;color:var(--bad)}
+.chips{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px}
+.chips button{background:var(--c2);color:var(--mu);border:1px solid var(--line);border-radius:20px;padding:6px 13px;white-space:nowrap;cursor:pointer}
+.chips button.on{background:var(--or);color:#000;border-color:var(--or);font-weight:700}
+.chart{display:flex;align-items:flex-end;gap:8px;height:140px;margin-top:10px}
+.col{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:10px;color:var(--mu);gap:3px}
+.col i{display:block;width:100%;background:linear-gradient(var(--or2),var(--or));border-radius:6px 6px 0 0;min-height:3px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:40;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:#121212;border:1px solid var(--line);border-radius:20px 20px 0 0;width:100%;max-width:560px;max-height:92vh;overflow-y:auto;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))}
+.acts{display:flex;gap:8px;margin-top:6px}.acts>*{flex:1}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.kv div{background:var(--c2);border-radius:10px;padding:8px 10px}.kv span{display:block;font-size:11px;color:var(--mu)}
+.login{max-width:340px;margin:12vh auto 0;padding:0 20px;text-align:center}
+.login h1{color:var(--tx);margin:6px 0 0}.logo{font-size:52px}
+.seg{display:flex;gap:6px;margin:18px 0 8px}.seg button{flex:1;padding:11px;border-radius:12px;border:1px solid var(--line);background:var(--c2);color:var(--mu);cursor:pointer}
+.seg button.on{background:var(--or);color:#000;font-weight:700;border-color:var(--or)}
+.empty{text-align:center;color:var(--mu);padding:30px 10px}
+.pl{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
+a.btn{display:block;text-align:center;text-decoration:none}
+.brand span,header b span,.login h1 span{color:var(--or)}
+.mark{width:84px;height:84px;border-radius:24px;background:linear-gradient(135deg,var(--or2),var(--or));color:#031a0d;font-weight:900;font-size:44px;display:flex;align-items:center;justify-content:center;margin:0 auto 18px;box-shadow:0 0 40px rgba(22,201,100,.35)}
+.mark.sm{width:44px;height:44px;font-size:22px;border-radius:13px;margin:0;box-shadow:none}
+.splash{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 24px;background:radial-gradient(circle at 50% 30%,rgba(22,201,100,.22),transparent 60%)}
+.brand{font-size:32px;font-weight:900;letter-spacing:5px;margin:0}
+.tag{color:var(--mu);letter-spacing:4px;font-size:12px;margin:10px 0 22px}
+.feat{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:30px;max-width:320px}
+.feat span{background:var(--c2);border:1px solid var(--line);border-radius:20px;padding:6px 12px;font-size:12px;color:var(--mu)}
+.hero{display:flex;justify-content:space-between;align-items:center;padding:6px 2px 14px}
+.delta{font-size:11px;font-weight:700;padding:3px 8px;border-radius:20px;background:rgba(0,0,0,.3)}.delta.dn{color:#ffd0d0}
+.dwrap{display:flex;align-items:center;gap:20px;margin-top:12px}
+.donut{width:110px;height:110px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+.donut>div{width:76px;height:76px;border-radius:50%;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.donut b{font-size:22px}.donut small{font-size:10px;color:var(--mu)}
+.legend{flex:1;display:grid;gap:8px}.legend div{display:flex;align-items:center;gap:8px}.legend i{width:10px;height:10px;border-radius:3px}.legend b{margin-left:auto}
+textarea{width:100%;height:90px;background:var(--c2);color:var(--tx);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:12px}
+</style></head><body>
+<div id="app"></div><div id="modal"></div>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const K='gym_manager_v1';let D=null;
+try{D=JSON.parse(localStorage.getItem(K))}catch(e){}
+if(!D||!D.members)D={members:[],payments:[],att:{},set:{gym:'STRENGTH STUDIO',fee:1000,cur:'₹',cc:'91',ownerPin:'1234',staffPin:'0000'}};
+if(D.set.gym==='My Gym')D.set.gym='STRENGTH STUDIO';
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const pad=n=>String(n).padStart(2,'0');
+const fmt=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>fmt(new Date());
+const parse=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const addD=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return fmt(d)};
+const addM=(s,n)=>{const d=parse(s),day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+n);d.setDate(Math.min(day,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()));return fmt(d)};
+const diff=(a,b)=>Math.round((parse(a)-parse(b))/864e5);
+const show=s=>s?parse(s).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'—';
+const money=n=>D.set.cur+Number(n||0).toLocaleString('en-IN');
+const status=m=>{const d=diff(m.expiry,today());return d<0?['Expired','bad',d]:d===0?['Due today','warn',d]:d<=5?['Due soon','warn',d]:['Active','ok',d]};
+const msg=m=>{const d=status(m)[2];return d<0?`Expired ${-d} day${d==-1?'':'s'} ago`:d===0?'Expires today':`Expires in ${d} day${d==1?'':'s'}`};
+const dig=s=>String(s).replace(/\D/g,'');
+const wa=m=>{let p=dig(m.phone);if(p.length===10)p=D.set.cc+p;return 'https://wa.me/'+p};
+const find=id=>D.members.find(m=>m.id===id);
+const rem=m=>{const d=diff(m.expiry,today());const when=d<0?'expired on '+show(m.expiry):d===0?'due today':'due on '+show(m.expiry);return `Hi ${m.name}, this is a friendly reminder from ${D.set.gym}. Your membership fee of ${money(m.fee)} is pending (${when}). Please renew at your earliest convenience. Thank you!`};
+const remURL=m=>wa(m)+'?text='+encodeURIComponent(rem(m));
+let role=null,pick='owner',tab='home',q='',flt='all',payMid='',welcome=true;
+const brandH=()=>{const w=esc(D.set.gym).toUpperCase().split(' ');return w[0]+(w.length>1?' <span>'+w.slice(1).join(' ')+'</span>':'')};
+
+function render(){
+ if(!role&&welcome){$('app').innerHTML=`<div class="splash"><div class="mark">${esc(D.set.gym[0]||'S')}</div><h1 class="brand">${brandH()}</h1><p class="tag">TRAIN HARD · STAY STRONG</p><div class="feat"><span>👥 Members</span><span>💳 Payments</span><span>✅ Attendance</span><span>📊 Insights</span></div><button class="btn" style="max-width:300px" onclick="welcome=false;render()">Get Started →</button><p class="mu sm" style="margin-top:22px">Premium gym management</p></div>`;return}
+ if(!role){$('app').innerHTML=`<div class="login"><div class="mark">${esc(D.set.gym[0]||'S')}</div><h1 class="brand" style="font-size:24px;letter-spacing:3px">${brandH()}</h1><p class="mu">Sign in to continue</p>
+ <div class="seg"><button id="r_owner" class="${pick==='owner'?'on':''}" onclick="pick='owner';render()">Owner</button><button id="r_staff" class="${pick==='staff'?'on':''}" onclick="pick='staff';render()">Trainer / Staff</button></div>
+ <input id="pin" type="password" inputmode="numeric" placeholder="Enter PIN" onkeydown="if(event.key==='Enter')login()">
+ <p id="err" class="sm" style="color:var(--bad);min-height:16px;margin:0 0 8px"></p>
+ <button class="btn" onclick="login()">Enter</button>
+ <p class="mu sm" style="margin-top:16px">First time? Owner PIN is 1234 and Trainer PIN is 0000. Change them in Settings.</p></div>`;return}
+ const t=[['home','Home','🏠'],['members','Members','👥'],['att','Check-in','✅'],['pay','Payments','💳']];
+ if(role==='owner')t.push(['set','Settings','⚙️']);
+ $('app').innerHTML=`<header><div><b>${brandH()}</b> <span class="mu sm">· ${role==='owner'?'Owner':'Trainer'}</span></div><button class="ghost" onclick="logout()">Log out</button></header><main id="view"></main><nav>${t.map(x=>`<button class="${tab===x[0]?'on':''}" onclick="tab='${x[0]}';q='';flt='all';render()"><i>${x[2]}</i>${x[1]}</button>`).join('')}</nav>`;
+ ({home:homeV,members:membersV,att:attV,pay:payV,set:setV})[tab]();
+}
+function logout(){role=null;welcome=true;render()}
+function login(){const p=$('pin').value,ok=pick==='owner'?D.set.ownerPin:D.set.staffPin;
+ if(p===ok){role=pick;tab='home';render()}else $('err').textContent='Wrong PIN. Please try again.'}
+
+function homeV(){
+ const t=today(),mk=t.slice(0,7),last=addM(mk+'-01',-1).slice(0,7),own=role==='owner';
+ let a=0,s=0,e=0,pend=0;
+ D.members.forEach(m=>{const k=status(m)[1];if(k==='ok')a++;else{k==='warn'?s++:e++;pend+=m.fee}});
+ const inc=k=>D.payments.filter(p=>p.date.slice(0,7)===k).reduce((x,p)=>x+p.amt,0);
+ const cur=inc(mk),prev=inc(last),gr=prev?Math.round((cur-prev)/prev*100):null;
+ const ms=[];for(let i=5;i>=0;i--){const k=addM(mk+'-01',-i).slice(0,7);ms.push([k,inc(k)])}
+ const mx=Math.max(1,...ms.map(x=>x[1])),n=D.members.length;
+ const exp7=D.members.filter(m=>{const d=diff(m.expiry,t);return d>=0&&d<=7}).length;
+ const joined=D.members.filter(m=>m.joined.slice(0,7)===mk).length;
+ const tin=(D.att[t]||[]).length,hr=new Date().getHours();
+ const pa=n?a/n*100:0,ps=n?s/n*100:0;
+ const need=D.members.filter(m=>status(m)[1]!=='ok').sort((x,y)=>x.expiry.localeCompare(y.expiry)).slice(0,6);
+ const rec=[...D.payments].sort((x,y)=>y.date.localeCompare(x.date)||y.id.localeCompare(x.id)).slice(0,5);
+ $('view').innerHTML=`<div class="hero"><div><div class="mu sm">${hr<12?'Good morning':hr<17?'Good afternoon':'Good evening'} 👋</div><h2 style="margin:2px 0">Dashboard</h2><div class="mu sm">${show(t)} · ${own?'Owner view':'Trainer view'}</div></div><div class="mark sm">${esc(D.set.gym[0]||'S')}</div></div>
+ ${own?`<div class="stat hot" style="margin-bottom:10px"><div class="top"><span class="mu sm">REVENUE · THIS MONTH</span>${gr===null?'':`<span class="delta ${gr>=0?'up':'dn'}">${gr>=0?'▲':'▼'} ${Math.abs(gr)}% vs last month</span>`}</div><b style="font-size:32px">${money(cur)}</b><div class="mu sm">Last month ${money(prev)}</div></div>`:''}
+ <div class="grid"><div class="stat"><span class="mu sm">ACTIVE MEMBERS</span><b>${a}</b><span class="mu sm">of ${n} total</span></div>
+ <div class="stat"><span class="mu sm">TODAY’S CHECK-INS</span><b>${tin}</b><span class="mu sm">${a?Math.round(tin/a*100):0}% of active</span></div>
+ <div class="stat"><span class="mu sm">EXPIRING IN 7 DAYS</span><b style="color:var(--warn)">${exp7}</b><span class="mu sm">renewals to chase</span></div>
+ <div class="stat"><span class="mu sm">${own?'PENDING RENEWALS':'NEW THIS MONTH'}</span><b style="color:${own?'var(--bad)':'var(--or)'}">${own?money(pend):joined}</b><span class="mu sm">${own?(s+e)+' members':'joined this month'}</span></div></div>
+ ${own?`<div class="card"><div class="top"><b>Revenue trend</b><span class="mu sm">Last 6 months</span></div><div class="chart">${ms.map(x=>`<div class="col"><span>${x[1]?Math.round(x[1]/100)/10+'k':''}</span><i style="height:${Math.round(x[1]/mx*100)*0.8}%"></i>${new Date(x[0]+'-01T12:00').toLocaleDateString('en-GB',{month:'short'})}</div>`).join('')}</div></div>`:''}
+ <div class="card"><b>Membership status</b><div class="dwrap"><div class="donut" style="background:${n?`conic-gradient(var(--or) 0 ${pa}%,var(--warn) ${pa}% ${pa+ps}%,var(--bad) ${pa+ps}% 100%)`:'var(--c2)'}"><div><b>${n}</b><small>members</small></div></div><div class="legend"><div><i style="background:var(--or)"></i>Active <b>${a}</b></div><div><i style="background:var(--warn)"></i>Due soon <b>${s}</b></div><div><i style="background:var(--bad)"></i>Expired <b>${e}</b></div></div></div></div>
+ <div class="card"><b>Recent payments</b><div style="margin-top:8px">${rec.length?rec.map(p=>{const m=find(p.mid);return `<div class="pl"><span>${esc(m?m.name:'Removed member')}<span class="mu sm"> · ${show(p.date)}</span></span><b style="color:var(--or)">${money(p.amt)}</b></div>`}).join(''):'<p class="mu sm">No payments yet.</p>'}</div></div>
+ <h3>Needs attention</h3>${need.length?need.map(m=>`<div class="row" onclick="prof('${m.id}')"><div class="av">${esc(m.name[0]).toUpperCase()}</div><div class="grow"><b>${esc(m.name)}</b><div class="mu sm">${msg(m)}</div></div><span class="pill ${status(m)[1]}">${status(m)[0]}</span><a class="ghost" style="text-decoration:none" href="${remURL(m)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">💬</a></div>`).join(''):`<div class="empty">${n?'Everyone is up to date 💪':'No members yet. Go to Members and tap + Add.'}</div>`}`;
+}
+function homeOld(){
+ const t=today();let a=0,s=0,e=0;D.members.forEach(m=>{const k=status(m)[1];k==='ok'?a++:k==='warn'?s++:e++});
+ const inc=k=>D.payments.filter(p=>p.date.slice(0,7)===k).reduce((x,p)=>x+p.amt,0);
+ const mk=t.slice(0,7),last=addM(mk+'-01',-1).slice(0,7);
+ const ms=[];for(let i=5;i>=0;i--){const k=addM(mk+'-01',-i).slice(0,7);ms.push([k,inc(k)])}
+ const mx=Math.max(1,...ms.map(x=>x[1]));
+ const todayPay=D.payments.filter(p=>p.date===t).reduce((x,p)=>x+p.amt,0);
+ const need=D.members.filter(m=>status(m)[1]!=='ok').sort((x,y)=>x.expiry.localeCompare(y.expiry)).slice(0,10);
+ $('view').innerHTML=`<h2>Dashboard</h2>
+ ${role==='owner'?`<div class="grid"><div class="stat hot"><span class="mu sm">This month’s income</span><b>${money(inc(mk))}</b></div><div class="stat"><span class="mu sm">Last month</span><b>${money(inc(last))}</b></div></div>
+ <div class="card"><div class="top"><b>Income – last 6 months</b><span class="mu sm">Today: ${money(todayPay)}</span></div><div class="chart">${ms.map(x=>`<div class="col"><span>${x[1]?Math.round(x[1]/100)/10+'k':''}</span><i style="height:${Math.round(x[1]/mx*100)*0.8}%"></i>${new Date(x[0]+'-01T12:00').toLocaleDateString('en-GB',{month:'short'})}</div>`).join('')}</div></div>`:''}
+ <div class="grid"><div class="stat"><span class="mu sm">Total members</span><b>${D.members.length}</b></div><div class="stat"><span class="mu sm">Today’s check-ins</span><b>${(D.att[t]||[]).length}</b></div>
+ <div class="stat"><span class="mu sm">Active</span><b style="color:var(--ok)">${a}</b></div><div class="stat"><span class="mu sm">Due soon</span><b style="color:var(--warn)">${s}</b></div></div>
+ <div class="stat" style="margin-bottom:12px"><span class="mu sm">Expired (fee pending)</span><b style="color:var(--bad)">${e}</b></div>
+ <h3>Needs attention</h3>${need.length?need.map(m=>`<div class="row" onclick="prof('${m.id}')"><div class="av">${esc(m.name[0]).toUpperCase()}</div><div class="grow"><b>${esc(m.name)}</b><div class="mu sm">${msg(m)}</div></div><span class="pill ${status(m)[1]}">${status(m)[0]}</span></div>`).join(''):`<div class="empty">${D.members.length?'Everyone is up to date 💪':'No members yet. Go to Members and tap + Add.'}</div>`}`;
+}
+
+function match(m){const s=q.trim().toLowerCase(),d=dig(s);return !s||m.name.toLowerCase().includes(s)||(d&&dig(m.phone).includes(d))}
+const rowH=m=>{const s=status(m);return `<div class="row" onclick="prof('${m.id}')"><div class="av">${esc(m.name[0]).toUpperCase()}</div><div class="grow"><b>${esc(m.name)}</b><div class="mu sm">${esc(m.phone)} · ${msg(m)}</div></div><span class="pill ${s[1]}">${s[0]}</span></div>`};
+function membersV(){
+ $('view').innerHTML=`<div class="top"><h2>Members</h2><button class="btn sm" onclick="openForm()">+ Add</button></div>
+ <input id="q" placeholder="🔍 Search by name or phone" value="${esc(q)}" oninput="q=this.value;mlist()">
+ <div class="chips">${[['all','All'],['ok','Active'],['warn','Due soon'],['bad','Expired']].map(x=>`<button class="${flt===x[0]?'on':''}" onclick="flt='${x[0]}';membersV()">${x[1]}</button>`).join('')}</div><div id="list"></div>`;mlist();
+}
+function mlist(){const a=D.members.filter(m=>match(m)&&(flt==='all'||status(m)[1]===flt)).sort((x,y)=>x.name.localeCompare(y.name));
+ $('list').innerHTML=a.length?a.map(rowH).join(''):`<div class="empty">${D.members.length?'No members found.':'No members yet. Tap + Add to register your first member.'}</div>`}
+
+function attV(){const t=today();
+ $('view').innerHTML=`<h2>Daily check-in</h2><div class="card top"><div><b>${show(t)}</b><div class="mu sm">Tap a member to mark present</div></div><div style="text-align:right"><b id="cnt" style="font-size:26px;color:var(--or)"></b><div class="mu sm">present</div></div></div>
+ <input id="q" placeholder="🔍 Search by name or phone" value="${esc(q)}" oninput="q=this.value;alist()"><div id="list"></div>`;alist();}
+function alist(){const t=today(),at=D.att[t]||[];$('cnt').textContent=at.length;
+ const a=D.members.filter(match).sort((x,y)=>x.name.localeCompare(y.name));
+ $('list').innerHTML=a.length?a.map(m=>{const on=at.includes(m.id),s=status(m);return `<div class="row" onclick="tog('${m.id}')"><div class="av">${esc(m.name[0]).toUpperCase()}</div><div class="grow"><b>${esc(m.name)}</b><div class="mu sm">${s[1]==='bad'?'<span style="color:var(--bad)">Fee expired</span>':esc(m.phone)}</div></div><span class="pill ${on?'ok':''}" style="${on?'':'background:var(--c2);color:var(--mu)'}">${on?'✓ Present':'Check in'}</span></div>`}).join(''):'<div class="empty">No members found.</div>'}
+function tog(id){const t=today();let a=D.att[t]||[];a=a.includes(id)?a.filter(x=>x!==id):[...a,id];D.att[t]=a;save();if(tab==='att')alist();else{closeM();render()}}
+
+function payV(){const mk=today().slice(0,7);
+ const ps=[...D.payments].sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id)).slice(0,60);
+ const pend=D.members.filter(m=>status(m)[1]!=='ok').sort((a,b)=>a.expiry.localeCompare(b.expiry));
+ const pendH=`<h3>Pending fees (${pend.length})</h3><p class="mu sm" style="margin:0 0 10px">Tap the button to open WhatsApp with the message already typed. You then press Send yourself – nothing is sent automatically.</p>${pend.length?pend.map(m=>`<div class="card" style="padding:12px"><div class="top"><div><b>${esc(m.name)}</b><div class="mu sm">${msg(m)} · Pending ${money(m.fee)}</div></div><span class="pill ${status(m)[1]}">${status(m)[0]}</span></div><a class="btn" style="margin-top:10px;padding:10px" href="${remURL(m)}" target="_blank" rel="noopener">💬 Send WhatsApp Reminder</a></div>`).join(''):'<div class="empty" style="padding:14px">No pending fees 💪</div>'}`;
+ $('view').innerHTML=`<div class="top"><h2>Payments</h2><button class="btn sm" onclick="pay()">+ Collect fee</button></div>
+ ${role==='owner'?`<div class="stat hot" style="margin-bottom:12px"><span class="mu sm">Collected this month</span><b>${money(D.payments.filter(p=>p.date.slice(0,7)===mk).reduce((x,p)=>x+p.amt,0))}</b></div>`:''}
+ ${pendH}
+ <h3 style="margin-top:8px">Payment history</h3>
+ ${ps.length?ps.map(p=>{const m=find(p.mid);return `<div class="row" onclick="${m?`prof('${m.id}')`:''}"><div class="grow"><b>${esc(m?m.name:'Removed member')}</b><div class="mu sm">${show(p.date)} · ${p.months} month${p.months>1?'s':''} · ${esc(p.method)}</div></div><b style="color:var(--or)">${money(p.amt)}</b></div>`}).join(''):'<div class="empty">No payments yet.</div>'}`;}
+
+function modal(h){$('modal').innerHTML=`<div class="ov" onclick="if(event.target===this)closeM()"><div class="sheet">${h}</div></div>`}
+function closeM(){$('modal').innerHTML=''}
+const meth=id=>`<select id="${id}"><option>Cash</option><option>UPI</option><option>Card</option><option>Bank transfer</option></select>`;
+function openForm(id){const m=id?find(id):null;
+ modal(`<h3>${m?'Edit member':'New member'}</h3>
+ <label>Full name</label><input id="f_n" value="${esc(m?.name)}" placeholder="e.g. Rahul Sharma">
+ <label>Phone number</label><input id="f_p" inputmode="tel" value="${esc(m?.phone)}" placeholder="10-digit mobile">
+ <label>Joining date</label><input id="f_j" type="date" value="${m?m.joined:today()}">
+ <label>Monthly fee (${esc(D.set.cur)})</label><input id="f_f" type="number" value="${m?m.fee:D.set.fee}" oninput="calc()">
+ ${m?(role==='owner'?`<label>Membership expires on</label><input id="f_e" type="date" value="${m.expiry}">`:''):`<label>Pay now for</label><select id="f_m" onchange="calc()"><option value="0">Not paid yet</option><option value="1" selected>1 month</option><option value="3">3 months</option><option value="6">6 months</option><option value="12">12 months</option></select>
+ <label>Amount received</label><input id="f_a" type="number"><label>Payment method</label>${meth('f_pm')}`}
+ <label>Notes (optional)</label><input id="f_t" value="${esc(m?.notes)}" placeholder="Goals, injuries, locker no.…">
+ <p id="ferr" class="sm" style="color:var(--bad);margin:0 0 8px"></p>
+ <div class="acts"><button class="btn sec" onclick="closeM()">Cancel</button><button class="btn" onclick="saveM('${id||''}')">Save</button></div>`);if(!m)calc();}
+function calc(){if($('f_a'))$('f_a').value=(+$('f_f').value||0)*(+$('f_m').value)}
+function saveM(id){const n=$('f_n').value.trim(),p=$('f_p').value.trim(),j=$('f_j').value,f=+$('f_f').value||0,t=$('f_t').value.trim();
+ const er=x=>$('ferr').textContent=x;
+ if(!n)return er('Please enter the name.');if(dig(p).length<6)return er('Please enter a valid phone number.');if(!j)return er('Please pick a joining date.');
+ if(D.members.some(m=>m.id!==id&&dig(m.phone)===dig(p)))return er('A member with this phone number already exists.');
+ if(id){const m=find(id);Object.assign(m,{name:n,phone:p,joined:j,fee:f,notes:t});if($('f_e')&&$('f_e').value)m.expiry=$('f_e').value;}
+ else{const k=+$('f_m').value,m={id:uid(),name:n,phone:p,joined:j,fee:f,notes:t,expiry:j};
+  if(k>0){m.expiry=addM(j,k);D.payments.push({id:uid(),mid:m.id,amt:+$('f_a').value||0,date:j>today()?today():j,months:k,method:$('f_pm').value})}
+  D.members.push(m)}
+ save();closeM();render();}
+
+function prof(id){const m=find(id);if(!m)return;const s=status(m),mk=today().slice(0,7);
+ const ps=D.payments.filter(p=>p.mid===id).sort((a,b)=>b.date.localeCompare(a.date));
+ const days=Object.keys(D.att).filter(d=>D.att[d].includes(id)).sort();
+ const here=(D.att[today()]||[]).includes(id);
+ modal(`<div style="text-align:center"><div class="av big">${esc(m.name[0]).toUpperCase()}</div><h3>${esc(m.name)}</h3><span class="pill ${s[1]}">${s[0]} · ${msg(m)}</span></div>
+ <div class="kv"><div><span>Phone</span>${esc(m.phone)}</div><div><span>Joined</span>${show(m.joined)}</div><div><span>Monthly fee</span>${money(m.fee)}</div><div><span>Expires</span>${show(m.expiry)}</div><div><span>Visits this month</span>${days.filter(d=>d.slice(0,7)===mk).length}</div><div><span>Last visit</span>${show(days[days.length-1])}</div></div>
+ ${m.notes?`<p class="mu sm">📝 ${esc(m.notes)}</p>`:''}
+ <div class="acts"><button class="btn" onclick="pay('${id}')">💳 Collect fee</button><button class="btn sec" onclick="tog('${id}')">${here?'✓ Present today':'✅ Check in'}</button></div>
+ ${s[1]!=='ok'?`<a class="btn" style="margin-top:8px" href="${remURL(m)}" target="_blank" rel="noopener">💬 Send WhatsApp Reminder</a>`:''}
+ <div class="acts" style="margin-top:8px"><a class="btn sec" href="tel:${esc(dig(m.phone))}">📞 Call</a><a class="btn sec" href="${wa(m)}" target="_blank" rel="noopener">💬 WhatsApp</a></div>
+ <div class="acts" style="margin-top:8px"><button class="btn sec" onclick="openForm('${id}')">✏️ Edit</button>${role==='owner'?`<button class="btn red" onclick="del('${id}',this)">🗑 Delete</button>`:''}</div>
+ <h3 style="margin-top:16px">Payment history</h3>${ps.length?ps.map(p=>`<div class="pl"><span>${show(p.date)} · ${p.months}m · ${esc(p.method)}</span><b>${money(p.amt)}</b></div>`).join(''):'<p class="mu sm">No payments yet.</p>'}
+ <button class="btn sec" style="margin-top:14px" onclick="closeM()">Close</button>`);}
+function del(id,b){if(!b.dataset.s){b.dataset.s=1;b.textContent='Tap again to confirm';return}
+ D.members=D.members.filter(m=>m.id!==id);D.payments=D.payments.filter(p=>p.mid!==id);Object.keys(D.att).forEach(d=>D.att[d]=D.att[d].filter(x=>x!==id));save();closeM();render();}
+
+function pay(mid){payMid=mid||'';const m=mid?find(mid):null;
+ if(!m&&!D.members.length){modal('<p>Add a member first.</p><button class="btn" onclick="closeM()">OK</button>');return}
+ modal(`<h3>Collect fee</h3>${m?`<p class="mu">${esc(m.name)} · expires ${show(m.expiry)}</p>`:`<label>Member</label><select id="p_m" onchange="payMid=this.value;pcalc()">${[...D.members].sort((a,b)=>a.name.localeCompare(b.name)).map(x=>`<option value="${x.id}">${esc(x.name)} (${esc(x.phone)})</option>`).join('')}</select>`}
+ <label>For how many months?</label><select id="p_k" onchange="pcalc()">${[1,2,3,6,12].map(k=>`<option value="${k}">${k} month${k>1?'s':''}</option>`).join('')}</select>
+ <label>Amount received</label><input id="p_a" type="number"><label>Payment date</label><input id="p_d" type="date" value="${today()}" onchange="pcalc(1)">
+ <label>Method</label>${meth('p_pm')}<p id="p_n" class="sm" style="color:var(--or)"></p>
+ <div class="acts"><button class="btn sec" onclick="closeM()">Cancel</button><button class="btn" onclick="savePay()">Save payment</button></div>`);
+ if(!m)payMid=$('p_m').value;pcalc();}
+function pcalc(keep){const m=find(payMid);if(!m)return;const k=+$('p_k').value,d=$('p_d').value||today();
+ if(!keep)$('p_a').value=m.fee*k;$('p_n').textContent='New expiry date: '+show(addM(diff(m.expiry,d)>0?m.expiry:d,k))}
+function savePay(){const m=find(payMid);if(!m)return;const k=+$('p_k').value,d=$('p_d').value||today();
+ D.payments.push({id:uid(),mid:m.id,amt:+$('p_a').value||0,date:d,months:k,method:$('p_pm').value});
+ m.expiry=addM(diff(m.expiry,d)>0?m.expiry:d,k);save();closeM();render();}
+
+function setV(){const s=D.set;
+ $('view').innerHTML=`<h2>Settings</h2><div class="card"><label>Gym name</label><input id="s_g" value="${esc(s.gym)}">
+ <label>Default monthly fee</label><input id="s_f" type="number" value="${s.fee}"><label>Currency symbol</label><input id="s_c" value="${esc(s.cur)}">
+ <label>Country code for WhatsApp (e.g. 91)</label><input id="s_cc" value="${esc(s.cc)}"><label>Owner PIN</label><input id="s_o" value="${esc(s.ownerPin)}" inputmode="numeric">
+ <label>Trainer / Staff PIN</label><input id="s_s" value="${esc(s.staffPin)}" inputmode="numeric"><p id="sok" class="sm" style="color:var(--ok);min-height:16px"></p><button class="btn" onclick="saveS()">Save settings</button></div>
+ <div class="card"><b>Backup &amp; restore</b><p class="mu sm">Your data is stored on this device. Copy the text below and keep it safe (e.g. in WhatsApp notes). To restore, paste it back and tap Restore.</p>
+ <textarea id="bk">${esc(JSON.stringify(D))}</textarea><div class="acts" style="margin-top:8px"><button class="btn sec" onclick="$('bk').select();try{navigator.clipboard.writeText($('bk').value)}catch(e){}">Copy</button><button class="btn sec" onclick="restore()">Restore</button></div><p id="bkm" class="sm mu"></p></div>
+ <div class="card"><b>Try it out</b><p class="mu sm">Load sample members to explore the app. This replaces current data.</p><button class="btn sec" onclick="demo(this)">Load sample data</button>
+ <button class="btn red" style="margin-top:8px" onclick="wipe(this)">Erase all data</button></div>`;}
+function saveS(){const s=D.set;if(dig($('s_o').value).length<4||dig($('s_s').value).length<4){$('sok').style.color='var(--bad)';$('sok').textContent='PINs need at least 4 digits.';return}
+ Object.assign(s,{gym:$('s_g').value.trim()||'STRENGTH STUDIO',fee:+$('s_f').value||0,cur:$('s_c').value||'₹',cc:dig($('s_cc').value),ownerPin:dig($('s_o').value),staffPin:dig($('s_s').value)});save();render();}
+function restore(){try{const x=JSON.parse($('bk').value);if(!x.members||!x.set)throw 0;D=x;save();render()}catch(e){$('bkm').textContent='That backup text is not valid.'}}
+function wipe(b){if(!b.dataset.s){b.dataset.s=1;b.textContent='Tap again to erase everything';return}D.members=[];D.payments=[];D.att={};save();render();}
+function demo(b){if(!b.dataset.s&&D.members.length){b.dataset.s=1;b.textContent='Tap again to replace data';return}
+ const n=['Rahul Sharma','Priya Patel','Amit Singh','Neha Gupta','Vikram Rao','Sneha Iyer','Karan Mehta','Anjali Nair'],t=today();D.members=[];D.payments=[];D.att={};
+ n.forEach((nm,i)=>{const id=uid(),j=addM(t,-(i%5)-1),fee=[1000,1200,1500][i%3],k=[2,0,-3,10,1,25,-8,15][i];
+  D.members.push({id,name:nm,phone:'98'+String(10000000+i*1234567).slice(0,8),joined:j,fee,notes:'',expiry:addD(t,k)});
+  for(let x=0;x<=i%5;x++){const d=addM(j,x);if(d<=t)D.payments.push({id:uid(),mid:id,amt:fee,date:d,months:1,method:['Cash','UPI'][x%2]})}
+  if(i<4)D.att[t]=[...(D.att[t]||[]),id]});save();render();}
+if(!D.seeded){D.seeded=1;if(!D.members.length)demo({dataset:{}});save()}
+render();
+if(location.protocol.indexOf('http')===0){
+ if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+ if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+}
+</script></body></html>
